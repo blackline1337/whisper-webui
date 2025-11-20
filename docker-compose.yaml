@@ -1,0 +1,30 @@
+# there is 3 servers, frontend, backend and database
+
+services:
+  database:
+    image: postgres:latest
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: CHANGEME
+      POSTGRES_DB: whisper_db
+    volumes:
+      - db_data:/var/lib/postgresql
+
+
+  backend:
+    build:
+      context: ./WhisperAPI/src
+      dockerfile: ./WhisperAPI/Dockerfile
+    container_name: whisper_api
+    ports:
+      - "5000:5000"
+
+
+  frontend:
+    build:
+      context: FrontEnd/src
+      dockerfile: ./FrontEnd/Dockerfile
+    container_name: whisper_frontend
+    ports:
+      - "8080:8080"
